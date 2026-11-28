@@ -21,7 +21,7 @@ echo "deb https://download.onlyoffice.com/repo/debian squeeze main" | tee /etc/a
 apt-get update
 
 echo "*** Preconfigure documentserver"
-DS_PORT=80
+DS_PORT=8080
 DS_DB_HOST=localhost
 DS_DB_NAME=onlyoffice
 DS_DB_USER=onlyoffice
@@ -71,10 +71,9 @@ sed -i \
 
 cp /etc/onlyoffice/documentserver/local.json /etc/onlyoffice/documentserver/local.json.saved
 
-# echo "*** Deactivate welcome and example page"
-# sed -i \
-#     -e "s|rewrite ^/\$ \$the_scheme://\$the_host/welcome/ redirect;|rewrite ^/(welcome|example)(/)?\$ \$the_scheme://\$the_host/ redirect;|" \
-#     /etc/onlyoffice/documentserver/nginx/includes/ds-docservice.conf
+echo "*** Deactivate welcome and example page"
+mv /var/www/onlyoffice/documentserver-example/welcome /var/www/onlyoffice/documentserver-example/.welcome-deactivated
+mv /var/www/onlyoffice/documentserver-example/example /var/www/onlyoffice/documentserver-example/.example-deactivated
 
 echo "*** Setup nginx https"
 cp /etc/onlyoffice/documentserver/nginx/ds-ssl.conf.tmpl /etc/nginx/conf.d/ds-ssl.conf
