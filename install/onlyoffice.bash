@@ -59,6 +59,7 @@ sudo -i -u postgres psql -c "CREATE USER onlyoffice WITH password '${DS_DB_PWD}'
 sudo -i -u postgres psql -c "GRANT ALL privileges ON DATABASE onlyoffice TO onlyoffice;"
 
 echo "*** Install documentserver"
+rm /etc/nginx/sites-enabled/default || true
 apt-get -yq install onlyoffice-documentserver
 
 echo "*** Allow nextcloud to access onlyoffice"
